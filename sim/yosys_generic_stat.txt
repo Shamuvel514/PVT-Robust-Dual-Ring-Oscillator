@@ -1,0 +1,1408 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv rtl/*.v; hierarchy -top sensor_top; synth -top sensor_top -flatten; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/calibration_unit.v
+Parsing SystemVerilog input from `rtl/calibration_unit.v' to AST representation.
+Generating RTLIL representation for module `\calibration_unit'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/coeff_regs.v
+Parsing SystemVerilog input from `rtl/coeff_regs.v' to AST representation.
+Generating RTLIL representation for module `\coeff_regs'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/counter_capture.v
+Parsing SystemVerilog input from `rtl/counter_capture.v' to AST representation.
+Generating RTLIL representation for module `\counter_capture'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/output_register.v
+Parsing SystemVerilog input from `rtl/output_register.v' to AST representation.
+Generating RTLIL representation for module `\output_register'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/process_index.v
+Parsing SystemVerilog input from `rtl/process_index.v' to AST representation.
+Generating RTLIL representation for module `\process_index'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/ratio_calculator.v
+Parsing SystemVerilog input from `rtl/ratio_calculator.v' to AST representation.
+Generating RTLIL representation for module `\ratio_calculator'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/ro_counter_r.v
+Parsing SystemVerilog input from `rtl/ro_counter_r.v' to AST representation.
+Generating RTLIL representation for module `\ro_counter_r'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/ro_counter_s.v
+Parsing SystemVerilog input from `rtl/ro_counter_s.v' to AST representation.
+Generating RTLIL representation for module `\ro_counter_s'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/ro_enable.v
+Parsing SystemVerilog input from `rtl/ro_enable.v' to AST representation.
+Generating RTLIL representation for module `\ro_enable'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/sensor_fsm.v
+Parsing SystemVerilog input from `rtl/sensor_fsm.v' to AST representation.
+Generating RTLIL representation for module `\sensor_fsm'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/sensor_top.v
+Parsing SystemVerilog input from `rtl/sensor_top.v' to AST representation.
+Generating RTLIL representation for module `\sensor_top'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/window_timer.v
+Parsing SystemVerilog input from `rtl/window_timer.v' to AST representation.
+Generating RTLIL representation for module `\window_timer'.
+Successfully finished Verilog frontend.
+
+13. Executing HIERARCHY pass (managing design hierarchy).
+
+13.1. Analyzing design hierarchy..
+Top module:  \sensor_top
+Used module:     \output_register
+Used module:     \calibration_unit
+Used module:     \coeff_regs
+Used module:     \process_index
+Used module:     \ratio_calculator
+Used module:     \counter_capture
+Used module:     \ro_counter_r
+Used module:     \ro_counter_s
+Used module:     \window_timer
+Used module:     \ro_enable
+Used module:     \sensor_fsm
+Parameter \NR_NOM = 3080000
+
+13.2. Executing AST frontend in derive mode using pre-parsed AST for module `\process_index'.
+Parameter \NR_NOM = 3080000
+Generating RTLIL representation for module `$paramod\process_index\NR_NOM=s32'00000000001011101111111101000000'.
+Parameter \WINDOW = 65536
+Parameter \WIDTH = 24
+
+13.3. Executing AST frontend in derive mode using pre-parsed AST for module `\window_timer'.
+Parameter \WINDOW = 65536
+Parameter \WIDTH = 24
+Generating RTLIL representation for module `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer'.
+Parameter \WINDOW = 64
+Parameter \WIDTH = 16
+
+13.4. Executing AST frontend in derive mode using pre-parsed AST for module `\window_timer'.
+Parameter \WINDOW = 64
+Parameter \WIDTH = 16
+Generating RTLIL representation for module `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer'.
+
+13.5. Analyzing design hierarchy..
+Top module:  \sensor_top
+Used module:     \output_register
+Used module:     \calibration_unit
+Used module:     \coeff_regs
+Used module:     $paramod\process_index\NR_NOM=s32'00000000001011101111111101000000
+Used module:     \ratio_calculator
+Used module:     \counter_capture
+Used module:     \ro_counter_r
+Used module:     \ro_counter_s
+Used module:     $paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer
+Used module:     $paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer
+Used module:     \ro_enable
+Used module:     \sensor_fsm
+
+13.6. Analyzing design hierarchy..
+Top module:  \sensor_top
+Used module:     \output_register
+Used module:     \calibration_unit
+Used module:     \coeff_regs
+Used module:     $paramod\process_index\NR_NOM=s32'00000000001011101111111101000000
+Used module:     \ratio_calculator
+Used module:     \counter_capture
+Used module:     \ro_counter_r
+Used module:     \ro_counter_s
+Used module:     $paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer
+Used module:     $paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer
+Used module:     \ro_enable
+Used module:     \sensor_fsm
+Removing unused module `\window_timer'.
+Removing unused module `\process_index'.
+Removed 2 unused modules.
+
+14. Executing SYNTH pass.
+
+14.1. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1.1. Analyzing design hierarchy..
+Top module:  \sensor_top
+Used module:     \output_register
+Used module:     \calibration_unit
+Used module:     \coeff_regs
+Used module:     $paramod\process_index\NR_NOM=s32'00000000001011101111111101000000
+Used module:     \ratio_calculator
+Used module:     \counter_capture
+Used module:     \ro_counter_r
+Used module:     \ro_counter_s
+Used module:     $paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer
+Used module:     $paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer
+Used module:     \ro_enable
+Used module:     \sensor_fsm
+
+14.1.2. Analyzing design hierarchy..
+Top module:  \sensor_top
+Used module:     \output_register
+Used module:     \calibration_unit
+Used module:     \coeff_regs
+Used module:     $paramod\process_index\NR_NOM=s32'00000000001011101111111101000000
+Used module:     \ratio_calculator
+Used module:     \counter_capture
+Used module:     \ro_counter_r
+Used module:     \ro_counter_s
+Used module:     $paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer
+Used module:     $paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer
+Used module:     \ro_enable
+Used module:     \sensor_fsm
+Removed 0 unused modules.
+
+14.2. Executing PROC pass (convert processes to netlists).
+
+14.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$rtl/window_timer.v:16$105 in module $paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.
+Marked 1 switch rules as full_case in process $proc$rtl/sensor_top.v:92$73 in module sensor_top.
+Marked 2 switch rules as full_case in process $proc$rtl/sensor_fsm.v:15$52 in module sensor_fsm.
+Marked 1 switch rules as full_case in process $proc$rtl/ro_counter_s.v:11$49 in module ro_counter_s.
+Marked 1 switch rules as full_case in process $proc$rtl/ro_counter_r.v:11$46 in module ro_counter_r.
+Marked 3 switch rules as full_case in process $proc$rtl/window_timer.v:16$99 in module $paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.
+Marked 1 switch rules as full_case in process $proc$rtl/output_register.v:13$30 in module output_register.
+Marked 3 switch rules as full_case in process $proc$rtl/counter_capture.v:19$24 in module counter_capture.
+Marked 2 switch rules as full_case in process $proc$rtl/coeff_regs.v:17$21 in module coeff_regs.
+Marked 2 switch rules as full_case in process $proc$rtl/calibration_unit.v:35$18 in module calibration_unit.
+Removed a total of 0 dead cases.
+
+14.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 1 assignment to connection.
+
+14.2.4. Executing PROC_INIT pass (extract init attributes).
+
+14.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.$proc$rtl/window_timer.v:16$105'.
+Found async reset \rst_n in `\sensor_top.$proc$rtl/sensor_top.v:92$73'.
+Found async reset \rst_n in `\sensor_fsm.$proc$rtl/sensor_fsm.v:15$52'.
+Found async reset \clear in `\ro_counter_s.$proc$rtl/ro_counter_s.v:11$49'.
+Found async reset \clear in `\ro_counter_r.$proc$rtl/ro_counter_r.v:11$46'.
+Found async reset \rst_n in `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.$proc$rtl/window_timer.v:16$99'.
+Found async reset \rst_n in `\output_register.$proc$rtl/output_register.v:13$30'.
+Found async reset \rst_n in `\counter_capture.$proc$rtl/counter_capture.v:19$24'.
+Found async reset \rst_n in `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+
+14.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~24 debug messages>
+
+14.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.$proc$rtl/window_timer.v:16$105'.
+     1/2: $0\cnt[15:0]
+     2/2: $0\window_done[0:0]
+Creating decoders for process `\sensor_top.$proc$rtl/sensor_top.v:92$73'.
+     1/3: $0\err_zero_ref[0:0]
+     2/3: $0\pidx_q[15:0]
+     3/3: $0\ratio_q[23:0]
+Creating decoders for process `\sensor_fsm.$proc$rtl/sensor_fsm.v:15$52'.
+     1/1: $0\state[2:0]
+Creating decoders for process `\ro_counter_s.$proc$rtl/ro_counter_s.v:11$49'.
+     1/1: $0\count_s[23:0]
+Creating decoders for process `\ro_counter_r.$proc$rtl/ro_counter_r.v:11$46'.
+     1/1: $0\count_r[23:0]
+Creating decoders for process `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.$proc$rtl/window_timer.v:16$99'.
+     1/2: $0\cnt[23:0]
+     2/2: $0\window_done[0:0]
+Creating decoders for process `\output_register.$proc$rtl/output_register.v:13$30'.
+     1/2: $0\valid[0:0]
+     2/2: $0\temp_out[15:0]
+Creating decoders for process `\counter_capture.$proc$rtl/counter_capture.v:19$24'.
+     1/3: $0\capture_done[0:0]
+     2/3: $0\armed[0:0]
+     3/3: $0\settle[2:0]
+Creating decoders for process `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+     1/8: $0\written[3:0] [3]
+     2/8: $0\written[3:0] [2]
+     3/8: $0\written[3:0] [1]
+     4/8: $0\written[3:0] [0]
+     5/8: $0\b[31:0]
+     6/8: $0\a2[31:0]
+     7/8: $0\a1[31:0]
+     8/8: $0\a0[31:0]
+Creating decoders for process `\calibration_unit.$proc$rtl/calibration_unit.v:35$18'.
+     1/2: $2\temp_out[15:0]
+     2/2: $1\temp_out[15:0]
+
+14.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\calibration_unit.\temp_out' from process `\calibration_unit.$proc$rtl/calibration_unit.v:35$18'.
+
+14.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.\window_done' using process `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.$proc$rtl/window_timer.v:16$105'.
+  created $adff cell `$procdff$255' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.\cnt' using process `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.$proc$rtl/window_timer.v:16$105'.
+  created $adff cell `$procdff$256' with positive edge clock and negative level reset.
+Creating register for signal `\sensor_top.\ratio_q' using process `\sensor_top.$proc$rtl/sensor_top.v:92$73'.
+  created $adff cell `$procdff$257' with positive edge clock and negative level reset.
+Creating register for signal `\sensor_top.\pidx_q' using process `\sensor_top.$proc$rtl/sensor_top.v:92$73'.
+  created $adff cell `$procdff$258' with positive edge clock and negative level reset.
+Creating register for signal `\sensor_top.\err_zero_ref' using process `\sensor_top.$proc$rtl/sensor_top.v:92$73'.
+  created $adff cell `$procdff$259' with positive edge clock and negative level reset.
+Creating register for signal `\sensor_fsm.\state' using process `\sensor_fsm.$proc$rtl/sensor_fsm.v:15$52'.
+  created $adff cell `$procdff$260' with positive edge clock and negative level reset.
+Creating register for signal `\ro_counter_s.\count_s' using process `\ro_counter_s.$proc$rtl/ro_counter_s.v:11$49'.
+  created $adff cell `$procdff$261' with positive edge clock and positive level reset.
+Creating register for signal `\ro_counter_r.\count_r' using process `\ro_counter_r.$proc$rtl/ro_counter_r.v:11$46'.
+  created $adff cell `$procdff$262' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.\window_done' using process `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.$proc$rtl/window_timer.v:16$99'.
+  created $adff cell `$procdff$263' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.\cnt' using process `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.$proc$rtl/window_timer.v:16$99'.
+  created $adff cell `$procdff$264' with positive edge clock and negative level reset.
+Creating register for signal `\output_register.\temp_out' using process `\output_register.$proc$rtl/output_register.v:13$30'.
+  created $adff cell `$procdff$265' with positive edge clock and negative level reset.
+Creating register for signal `\output_register.\valid' using process `\output_register.$proc$rtl/output_register.v:13$30'.
+  created $adff cell `$procdff$266' with positive edge clock and negative level reset.
+Creating register for signal `\counter_capture.\capture_done' using process `\counter_capture.$proc$rtl/counter_capture.v:19$24'.
+  created $adff cell `$procdff$267' with positive edge clock and negative level reset.
+Creating register for signal `\counter_capture.\settle' using process `\counter_capture.$proc$rtl/counter_capture.v:19$24'.
+  created $adff cell `$procdff$268' with positive edge clock and negative level reset.
+Creating register for signal `\counter_capture.\armed' using process `\counter_capture.$proc$rtl/counter_capture.v:19$24'.
+  created $adff cell `$procdff$269' with positive edge clock and negative level reset.
+Creating register for signal `\coeff_regs.\a0' using process `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+  created $adff cell `$procdff$270' with positive edge clock and negative level reset.
+Creating register for signal `\coeff_regs.\a1' using process `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+  created $adff cell `$procdff$271' with positive edge clock and negative level reset.
+Creating register for signal `\coeff_regs.\a2' using process `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+  created $adff cell `$procdff$272' with positive edge clock and negative level reset.
+Creating register for signal `\coeff_regs.\b' using process `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+  created $adff cell `$procdff$273' with positive edge clock and negative level reset.
+Creating register for signal `\coeff_regs.\written' using process `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+  created $adff cell `$procdff$274' with positive edge clock and negative level reset.
+
+14.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+14.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.$proc$rtl/window_timer.v:16$105'.
+Removing empty process `$paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.$proc$rtl/window_timer.v:16$105'.
+Found and cleaned up 1 empty switch in `\sensor_top.$proc$rtl/sensor_top.v:92$73'.
+Removing empty process `sensor_top.$proc$rtl/sensor_top.v:92$73'.
+Found and cleaned up 7 empty switches in `\sensor_fsm.$proc$rtl/sensor_fsm.v:15$52'.
+Removing empty process `sensor_fsm.$proc$rtl/sensor_fsm.v:15$52'.
+Found and cleaned up 1 empty switch in `\ro_counter_s.$proc$rtl/ro_counter_s.v:11$49'.
+Removing empty process `ro_counter_s.$proc$rtl/ro_counter_s.v:11$49'.
+Found and cleaned up 1 empty switch in `\ro_counter_r.$proc$rtl/ro_counter_r.v:11$46'.
+Removing empty process `ro_counter_r.$proc$rtl/ro_counter_r.v:11$46'.
+Found and cleaned up 3 empty switches in `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.$proc$rtl/window_timer.v:16$99'.
+Removing empty process `$paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.$proc$rtl/window_timer.v:16$99'.
+Found and cleaned up 1 empty switch in `\output_register.$proc$rtl/output_register.v:13$30'.
+Removing empty process `output_register.$proc$rtl/output_register.v:13$30'.
+Found and cleaned up 3 empty switches in `\counter_capture.$proc$rtl/counter_capture.v:19$24'.
+Removing empty process `counter_capture.$proc$rtl/counter_capture.v:19$24'.
+Found and cleaned up 2 empty switches in `\coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+Removing empty process `coeff_regs.$proc$rtl/coeff_regs.v:17$21'.
+Found and cleaned up 2 empty switches in `\calibration_unit.$proc$rtl/calibration_unit.v:35$18'.
+Removing empty process `calibration_unit.$proc$rtl/calibration_unit.v:35$18'.
+Cleaned up 24 empty switches.
+
+14.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\process_index\NR_NOM=s32'00000000001011101111111101000000.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.
+<suppressed ~4 debug messages>
+Optimizing module sensor_top.
+<suppressed ~1 debug messages>
+Optimizing module sensor_fsm.
+<suppressed ~1 debug messages>
+Optimizing module ro_enable.
+Optimizing module ro_counter_s.
+Optimizing module ro_counter_r.
+Optimizing module ratio_calculator.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.
+<suppressed ~4 debug messages>
+Optimizing module output_register.
+Optimizing module counter_capture.
+Optimizing module coeff_regs.
+<suppressed ~2 debug messages>
+Optimizing module calibration_unit.
+<suppressed ~5 debug messages>
+
+14.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\process_index\NR_NOM=s32'00000000001011101111111101000000.
+Deleting now unused module $paramod$234df256aa606fddd212713c0241fb2af1d04f51\window_timer.
+Deleting now unused module sensor_fsm.
+Deleting now unused module ro_enable.
+Deleting now unused module ro_counter_s.
+Deleting now unused module ro_counter_r.
+Deleting now unused module ratio_calculator.
+Deleting now unused module $paramod$8323aec40d62ecc22872aa1dfc993c9579e5fce3\window_timer.
+Deleting now unused module output_register.
+Deleting now unused module counter_capture.
+Deleting now unused module coeff_regs.
+Deleting now unused module calibration_unit.
+<suppressed ~12 debug messages>
+
+14.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 14 unused cells and 118 unused wires.
+<suppressed ~21 debug messages>
+
+14.6. Executing CHECK pass (checking for obvious problems).
+Checking module sensor_top...
+Found and reported 0 problems.
+
+14.7. Executing OPT pass (performing simple optimizations).
+
+14.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+14.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_cap.$procmux$189: \u_cap.armed -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_cap.$procmux$187: \u_cap.armed -> 1'1
+      Replacing known input bits on port B of cell $flatten\u_startup.$procmux$122: \u_startup.window_done -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_startup.$procmux$120: \u_startup.window_done -> 1'0
+      Replacing known input bits on port B of cell $flatten\u_window.$procmux$169: \u_window.window_done -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_window.$procmux$167: \u_window.window_done -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u_cal.$procmux$250.
+Removed 1 multiplexer ports.
+<suppressed ~24 debug messages>
+
+14.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+14.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+14.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.7.16. Finished OPT passes. (There is nothing left to do.)
+
+14.8. Executing FSM pass (extract and optimize FSM).
+
+14.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking sensor_top.u_fsm.state as FSM state register:
+    Circuit seems to be self-resetting.
+
+14.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+14.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+14.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+14.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+14.9. Executing OPT pass (performing simple optimizations).
+
+14.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+14.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$259 ($adff) from module sensor_top (D = $not$rtl/sensor_top.v:101$76_Y, Q = \err_zero_ref).
+Adding EN signal on $procdff$258 ($adff) from module sensor_top (D = \process_value, Q = \pidx_q).
+Adding EN signal on $procdff$257 ($adff) from module sensor_top (D = \u_ratio.q [23:0], Q = \ratio_q).
+Adding EN signal on $flatten\u_window.$procdff$264 ($adff) from module sensor_top (D = $flatten\u_window.$0\cnt[23:0], Q = \u_window.cnt).
+Adding EN signal on $flatten\u_startup.$procdff$256 ($adff) from module sensor_top (D = $flatten\u_startup.$0\cnt[15:0], Q = \u_startup.cnt).
+Adding EN signal on $flatten\u_out.$procdff$265 ($adff) from module sensor_top (D = \u_out.temp_in, Q = \u_out.temp_out).
+Adding EN signal on $flatten\u_fsm.$procdff$260 ($adff) from module sensor_top (D = $flatten\u_fsm.$0\state[2:0], Q = \u_fsm.state).
+Adding EN signal on $flatten\u_cs.$procdff$261 ($adff) from module sensor_top (D = $flatten\u_cs.$add$rtl/ro_counter_s.v:15$51_Y, Q = \u_cs.count_s).
+Adding EN signal on $flatten\u_cr.$procdff$262 ($adff) from module sensor_top (D = $flatten\u_cr.$add$rtl/ro_counter_r.v:15$48_Y, Q = \u_cr.count_r).
+Adding EN signal on $flatten\u_coef.$procdff$274 ($adff) from module sensor_top (D = 1'1, Q = \u_coef.written [0]).
+Adding EN signal on $flatten\u_coef.$procdff$274 ($adff) from module sensor_top (D = 1'1, Q = \u_coef.written [1]).
+Adding EN signal on $flatten\u_coef.$procdff$274 ($adff) from module sensor_top (D = 1'1, Q = \u_coef.written [2]).
+Adding EN signal on $flatten\u_coef.$procdff$274 ($adff) from module sensor_top (D = 1'1, Q = \u_coef.written [3]).
+Adding EN signal on $flatten\u_coef.$procdff$273 ($adff) from module sensor_top (D = \cfg_wdata, Q = \u_coef.b).
+Adding EN signal on $flatten\u_coef.$procdff$272 ($adff) from module sensor_top (D = \cfg_wdata, Q = \u_coef.a2).
+Adding EN signal on $flatten\u_coef.$procdff$271 ($adff) from module sensor_top (D = \cfg_wdata, Q = \u_coef.a1).
+Adding EN signal on $flatten\u_coef.$procdff$270 ($adff) from module sensor_top (D = \cfg_wdata, Q = \u_coef.a0).
+Adding EN signal on $flatten\u_cap.$procdff$268 ($adff) from module sensor_top (D = $flatten\u_cap.$0\settle[2:0], Q = \u_cap.settle).
+
+14.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 22 unused cells and 19 unused wires.
+<suppressed ~23 debug messages>
+
+14.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+<suppressed ~1 debug messages>
+
+14.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+14.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+14.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+14.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+14.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.9.23. Finished OPT passes. (There is nothing left to do.)
+
+14.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 20 bits (of 44) from port B of cell sensor_top.$flatten\u_ratio.$div$rtl/ratio_calculator.v:11$43 ($div).
+Removed top 2 bits (of 3) from port B of cell sensor_top.$eq$rtl/sensor_top.v:52$58 ($eq).
+Removed top 1 bits (of 3) from port B of cell sensor_top.$eq$rtl/sensor_top.v:54$61 ($eq).
+Removed top 1 bits (of 3) from port B of cell sensor_top.$eq$rtl/sensor_top.v:60$69 ($eq).
+Removed top 1 bits (of 2) from port B of cell sensor_top.$auto$opt_dff.cc:195:make_patterns_logic$299 ($ne).
+Removed top 1 bits (of 2) from port B of cell sensor_top.$auto$opt_dff.cc:195:make_patterns_logic$301 ($ne).
+Removed top 10 bits (of 16) from port B of cell sensor_top.$flatten\u_startup.$eq$rtl/window_timer.v:24$109 ($eq).
+Removed top 8 bits (of 24) from port B of cell sensor_top.$flatten\u_window.$eq$rtl/window_timer.v:24$103 ($eq).
+Removed top 23 bits (of 24) from port B of cell sensor_top.$flatten\u_cs.$add$rtl/ro_counter_s.v:15$51 ($add).
+Removed top 23 bits (of 24) from port B of cell sensor_top.$flatten\u_cr.$add$rtl/ro_counter_r.v:15$48 ($add).
+Removed top 2 bits (of 3) from port B of cell sensor_top.$flatten\u_cap.$add$rtl/counter_capture.v:34$29 ($add).
+Removed top 1 bits (of 3) from port B of cell sensor_top.$flatten\u_cap.$eq$rtl/counter_capture.v:30$28 ($eq).
+Removed top 20 bits (of 44) from mux cell sensor_top.$flatten\u_ratio.$ternary$rtl/ratio_calculator.v:11$44 ($mux).
+Removed top 15 bits (of 32) from port B of cell sensor_top.$flatten\u_pidx.$gt$rtl/process_index.v:23$96 ($gt).
+Removed top 31 bits (of 32) from port B of cell sensor_top.$flatten\u_pidx.$lt$rtl/process_index.v:22$95 ($lt).
+Removed top 20 bits (of 48) from port A of cell sensor_top.$flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+Removed top 31 bits (of 48) from port B of cell sensor_top.$flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+Removed top 19 bits (of 48) from port Y of cell sensor_top.$flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+Removed top 34 bits (of 48) from port B of cell sensor_top.$flatten\u_pidx.$mul$rtl/process_index.v:19$92 ($mul).
+Removed top 8 bits (of 48) from port Y of cell sensor_top.$flatten\u_pidx.$mul$rtl/process_index.v:19$92 ($mul).
+Removed top 7 bits (of 32) from port A of cell sensor_top.$flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub).
+Removed top 9 bits (of 32) from port B of cell sensor_top.$flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub).
+Converting cell sensor_top.$flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub) from signed to unsigned.
+Removed top 6 bits (of 32) from port Y of cell sensor_top.$flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub).
+Removed top 1 bits (of 25) from port A of cell sensor_top.$flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub).
+Removed top 1 bits (of 23) from port B of cell sensor_top.$flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub).
+Removed top 1 bits (of 26) from port Y of cell sensor_top.$flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub).
+Removed top 1 bits (of 2) from port B of cell sensor_top.$flatten\u_coef.$procmux$214_CMP0 ($eq).
+Removed top 10 bits (of 64) from port A of cell sensor_top.$flatten\u_cal.$gt$rtl/calibration_unit.v:36$19 ($gt).
+Removed top 48 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$gt$rtl/calibration_unit.v:36$19 ($gt).
+Removed top 53 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:34$16 ($add).
+Removed top 14 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$15 ($add).
+Removed top 10 bits (of 64) from port A of cell sensor_top.$flatten\u_cal.$lt$rtl/calibration_unit.v:37$20 ($lt).
+Removed top 48 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$lt$rtl/calibration_unit.v:37$20 ($lt).
+Removed top 49 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:31$13 ($add).
+Removed top 20 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$12 ($add).
+Removed top 43 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:30$10 ($add).
+Removed top 32 bits (of 64) from port A of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$9 ($add).
+Removed top 20 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$9 ($add).
+Removed top 19 bits (of 64) from port Y of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$9 ($add).
+Removed top 1 bits (of 2) from port B of cell sensor_top.$auto$opt_dff.cc:195:make_patterns_logic$297 ($ne).
+Removed top 43 bits (of 64) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:29$7 ($add).
+Removed top 23 bits (of 48) from port B of cell sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:24$5 ($mul).
+Removed top 7 bits (of 64) from port Y of cell sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:24$5 ($mul).
+Removed top 23 bits (of 48) from port B of cell sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:23$4 ($mul).
+Removed top 7 bits (of 64) from port Y of cell sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:23$4 ($mul).
+Removed top 31 bits (of 48) from port A of cell sensor_top.$flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub).
+Removed top 31 bits (of 48) from port B of cell sensor_top.$flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub).
+Converting cell sensor_top.$flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub) from signed to unsigned.
+Removed top 30 bits (of 48) from port Y of cell sensor_top.$flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub).
+Removed top 1 bits (of 17) from port A of cell sensor_top.$flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub).
+Removed top 1 bits (of 17) from port B of cell sensor_top.$flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub).
+Removed top 1 bits (of 18) from port Y of cell sensor_top.$flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub).
+Removed top 24 bits (of 48) from port A of cell sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:18$1 ($mul).
+Removed top 24 bits (of 48) from port B of cell sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:18$1 ($mul).
+Removed top 4 bits (of 48) from port Y of cell sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:18$1 ($mul).
+Removed top 8 bits (of 28) from port A of cell sensor_top.$flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+Removed top 8 bits (of 29) from port Y of cell sensor_top.$flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+Removed top 1 bits (of 26) from port A of cell sensor_top.$flatten\u_pidx.$mul$rtl/process_index.v:19$92 ($mul).
+Removed top 1 bits (of 40) from port Y of cell sensor_top.$flatten\u_pidx.$mul$rtl/process_index.v:19$92 ($mul).
+Removed top 19 bits (of 64) from port A of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$12 ($add).
+Removed top 18 bits (of 64) from port Y of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$12 ($add).
+Removed top 7 bits (of 64) from port A of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:30$10 ($add).
+Removed top 6 bits (of 64) from port Y of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:30$10 ($add).
+Removed top 7 bits (of 64) from port A of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:29$7 ($add).
+Removed top 6 bits (of 64) from port Y of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:29$7 ($add).
+Removed top 1 bits (of 20) from port A of cell sensor_top.$flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+Removed top 1 bits (of 21) from port Y of cell sensor_top.$flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+Removed top 6 bits (of 44) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$12 ($add).
+Removed top 6 bits (of 44) from port B of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$9 ($add).
+Removed top 6 bits (of 45) from port Y of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$9 ($add).
+Removed top 6 bits (of 45) from port A of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$12 ($add).
+Removed top 6 bits (of 46) from port Y of cell sensor_top.$flatten\u_cal.$add$rtl/calibration_unit.v:28$12 ($add).
+Removed top 4 bits (of 48) from wire sensor_top.$flatten\u_cal.$mul$rtl/calibration_unit.v:18$1_Y.
+
+14.11. Executing PEEPOPT pass (run peephole optimizers).
+
+14.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+14.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module sensor_top:
+  creating $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:28$12 ($add).
+  creating $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:28$15 ($add).
+  creating $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:28$9 ($add).
+  creating $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:29$7 ($add).
+  creating $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:30$10 ($add).
+  creating $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:31$13 ($add).
+  creating $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:34$16 ($add).
+  creating $macc model for $flatten\u_cal.$mul$rtl/calibration_unit.v:18$1 ($mul).
+  creating $macc model for $flatten\u_cal.$mul$rtl/calibration_unit.v:23$4 ($mul).
+  creating $macc model for $flatten\u_cal.$mul$rtl/calibration_unit.v:24$5 ($mul).
+  creating $macc model for $flatten\u_cal.$mul$rtl/calibration_unit.v:25$6 ($mul).
+  creating $macc model for $flatten\u_cal.$sub$rtl/calibration_unit.v:21$3 ($sub).
+  creating $macc model for $flatten\u_cap.$add$rtl/counter_capture.v:34$29 ($add).
+  creating $macc model for $flatten\u_cr.$add$rtl/ro_counter_r.v:15$48 ($add).
+  creating $macc model for $flatten\u_cs.$add$rtl/ro_counter_s.v:15$51 ($add).
+  creating $macc model for $flatten\u_pidx.$add$rtl/process_index.v:21$94 ($add).
+  creating $macc model for $flatten\u_pidx.$mul$rtl/process_index.v:19$92 ($mul).
+  creating $macc model for $flatten\u_pidx.$sub$rtl/process_index.v:18$91 ($sub).
+  creating $macc model for $flatten\u_startup.$add$rtl/window_timer.v:27$110 ($add).
+  creating $macc model for $flatten\u_window.$add$rtl/window_timer.v:27$104 ($add).
+  merging $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:28$15 into $flatten\u_cal.$add$rtl/calibration_unit.v:34$16.
+  merging $macc model for $flatten\u_cal.$mul$rtl/calibration_unit.v:25$6 into $flatten\u_cal.$add$rtl/calibration_unit.v:31$13.
+  merging $macc model for $flatten\u_cal.$mul$rtl/calibration_unit.v:24$5 into $flatten\u_cal.$add$rtl/calibration_unit.v:30$10.
+  merging $macc model for $flatten\u_cal.$mul$rtl/calibration_unit.v:23$4 into $flatten\u_cal.$add$rtl/calibration_unit.v:29$7.
+  merging $macc model for $flatten\u_cal.$add$rtl/calibration_unit.v:28$9 into $flatten\u_cal.$add$rtl/calibration_unit.v:28$12.
+  creating $alu model for $macc $flatten\u_cs.$add$rtl/ro_counter_s.v:15$51.
+  creating $alu model for $macc $flatten\u_cr.$add$rtl/ro_counter_r.v:15$48.
+  creating $alu model for $macc $flatten\u_cap.$add$rtl/counter_capture.v:34$29.
+  creating $alu model for $macc $flatten\u_cal.$sub$rtl/calibration_unit.v:21$3.
+  creating $alu model for $macc $flatten\u_pidx.$sub$rtl/process_index.v:18$91.
+  creating $alu model for $macc $flatten\u_startup.$add$rtl/window_timer.v:27$110.
+  creating $alu model for $macc $flatten\u_window.$add$rtl/window_timer.v:27$104.
+  creating $alu model for $macc $flatten\u_pidx.$add$rtl/process_index.v:21$94.
+  creating $macc cell for $flatten\u_cal.$add$rtl/calibration_unit.v:34$16: $auto$alumacc.cc:365:replace_macc$342
+  creating $macc cell for $flatten\u_cal.$add$rtl/calibration_unit.v:31$13: $auto$alumacc.cc:365:replace_macc$343
+  creating $macc cell for $flatten\u_cal.$add$rtl/calibration_unit.v:30$10: $auto$alumacc.cc:365:replace_macc$344
+  creating $macc cell for $flatten\u_cal.$add$rtl/calibration_unit.v:29$7: $auto$alumacc.cc:365:replace_macc$345
+  creating $macc cell for $flatten\u_pidx.$mul$rtl/process_index.v:19$92: $auto$alumacc.cc:365:replace_macc$346
+  creating $macc cell for $flatten\u_cal.$mul$rtl/calibration_unit.v:18$1: $auto$alumacc.cc:365:replace_macc$347
+  creating $macc cell for $flatten\u_cal.$add$rtl/calibration_unit.v:28$12: $auto$alumacc.cc:365:replace_macc$348
+  creating $alu model for $flatten\u_cal.$gt$rtl/calibration_unit.v:36$19 ($gt): new $alu
+  creating $alu model for $flatten\u_cal.$lt$rtl/calibration_unit.v:37$20 ($lt): new $alu
+  creating $alu model for $flatten\u_pidx.$gt$rtl/process_index.v:23$96 ($gt): new $alu
+  creating $alu model for $flatten\u_pidx.$lt$rtl/process_index.v:22$95 ($lt): new $alu
+  creating $alu cell for $flatten\u_pidx.$lt$rtl/process_index.v:22$95: $auto$alumacc.cc:485:replace_alu$353
+  creating $alu cell for $flatten\u_pidx.$gt$rtl/process_index.v:23$96: $auto$alumacc.cc:485:replace_alu$366
+  creating $alu cell for $flatten\u_cal.$lt$rtl/calibration_unit.v:37$20: $auto$alumacc.cc:485:replace_alu$373
+  creating $alu cell for $flatten\u_cal.$gt$rtl/calibration_unit.v:36$19: $auto$alumacc.cc:485:replace_alu$386
+  creating $alu cell for $flatten\u_pidx.$add$rtl/process_index.v:21$94: $auto$alumacc.cc:485:replace_alu$393
+  creating $alu cell for $flatten\u_window.$add$rtl/window_timer.v:27$104: $auto$alumacc.cc:485:replace_alu$396
+  creating $alu cell for $flatten\u_startup.$add$rtl/window_timer.v:27$110: $auto$alumacc.cc:485:replace_alu$399
+  creating $alu cell for $flatten\u_pidx.$sub$rtl/process_index.v:18$91: $auto$alumacc.cc:485:replace_alu$402
+  creating $alu cell for $flatten\u_cal.$sub$rtl/calibration_unit.v:21$3: $auto$alumacc.cc:485:replace_alu$405
+  creating $alu cell for $flatten\u_cap.$add$rtl/counter_capture.v:34$29: $auto$alumacc.cc:485:replace_alu$408
+  creating $alu cell for $flatten\u_cr.$add$rtl/ro_counter_r.v:15$48: $auto$alumacc.cc:485:replace_alu$411
+  creating $alu cell for $flatten\u_cs.$add$rtl/ro_counter_s.v:15$51: $auto$alumacc.cc:485:replace_alu$414
+  created 12 $alu and 7 $macc cells.
+
+14.14. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module sensor_top that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u_ratio.$div$rtl/ratio_calculator.v:11$43 ($div):
+    Found 1 activation_patterns using ctrl signal $flatten\u_ratio.$eq$rtl/ratio_calculator.v:11$42_Y.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\u_cal.$mul$rtl/calibration_unit.v:25$6 ($mul):
+    Found cell that is never activated: $flatten\u_cal.$mul$rtl/calibration_unit.v:25$6
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_cal.$mul$rtl/calibration_unit.v:24$5 ($mul):
+    Found cell that is never activated: $flatten\u_cal.$mul$rtl/calibration_unit.v:24$5
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_cal.$mul$rtl/calibration_unit.v:23$4 ($mul):
+    Found cell that is never activated: $flatten\u_cal.$mul$rtl/calibration_unit.v:23$4
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 3 cells in module sensor_top:
+  Removing cell $flatten\u_cal.$mul$rtl/calibration_unit.v:23$4 ($mul).
+  Removing cell $flatten\u_cal.$mul$rtl/calibration_unit.v:24$5 ($mul).
+  Removing cell $flatten\u_cal.$mul$rtl/calibration_unit.v:25$6 ($mul).
+
+14.15. Executing OPT pass (performing simple optimizations).
+
+14.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+<suppressed ~2 debug messages>
+
+14.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+14.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 4 unused cells and 8 unused wires.
+<suppressed ~6 debug messages>
+
+14.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+14.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.15.16. Finished OPT passes. (There is nothing left to do.)
+
+14.16. Executing MEMORY pass.
+
+14.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+14.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+14.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+14.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+14.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+14.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+14.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+14.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+14.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.18. Executing OPT pass (performing simple optimizations).
+
+14.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+<suppressed ~29 debug messages>
+
+14.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 52 unused cells and 68 unused wires.
+<suppressed ~53 debug messages>
+
+14.18.5. Finished fast OPT passes.
+
+14.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+14.20. Executing OPT pass (performing simple optimizations).
+
+14.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sensor_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+14.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sensor_top.
+Performed a total of 0 changes.
+
+14.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+Removed a total of 0 cells.
+
+14.20.6. Executing OPT_SHARE pass.
+
+14.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+
+14.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+
+14.20.10. Finished OPT passes. (There is nothing left to do.)
+
+14.21. Executing TECHMAP pass (map to technology primitives).
+
+14.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+14.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$57f63e8a3282e053be0430389b09fa050ac7dca0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$7ecff1ad5e6c0a37313bdd710b1900e875f60f2a\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$79aa992f2eb7f354d4aaf651790713cf239111fa\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$caefec25bca5e6ed69f290d43cf528f0b56a8f2e\_90_div for cells of type $div.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$32a9b0e1eb0e84de77338121bede3de24b9727c7\_90_alu for cells of type $alu.
+Using template $paramod$dea6de4c533ae1feae8b721c3e9fa29e141e7d5c\_90_alu for cells of type $alu.
+Using template $paramod$7b00947614a4c48e09c066dca449366ddfa907a5\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc.
+  add \ratio_q * \ratio_q (24x24 bits, unsigned)
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using template $paramod$be464f29f4885918ec693548892745de4e06d27a\_90_alu for cells of type $alu.
+  add { $flatten\u_cal.$add$rtl/calibration_unit.v:28$12_Y [63] $flatten\u_cal.$add$rtl/calibration_unit.v:28$12_Y [38:0] } (40 bits, signed)
+  add $flatten\u_cal.$add$rtl/calibration_unit.v:31$13_Y [63:14] (50 bits, signed)
+  add 64'0000000000000000000000000000000000000000000000000000001000000000 (64 bits, unsigned)
+  add { \u_cal.p_s [47] \u_cal.p_s [15] \pidx_q [14:0] } * \u_coef.b (17x32 bits, signed)
+  add 64'0000000000000000000000000000000000000000000000000010000000000000 (64 bits, unsigned)
+Using template $paramod$a90fb20f4308bc27b1f8e40f2ca526259d40de22\_90_alu for cells of type $alu.
+  add \u_coef.a2 * { 1'0 \u_cal.r2_s [23:0] } (32x25 bits, signed)
+  add 58'0000000000000000000000000000000000000010000000000000000000 (58 bits, unsigned)
+  add \u_coef.a1 * { 1'0 \ratio_q } (32x25 bits, signed)
+  add 58'0000000000000000000000000000000000000010000000000000000000 (58 bits, unsigned)
+  add { \u_pidx.dn [24:6] \u_cr.count_r [5:0] } * 14'01010111001001 (25x14 bits, signed)
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+  add \u_coef.a0 (32 bits, signed)
+  add { $flatten\u_cal.$add$rtl/calibration_unit.v:30$10_Y [63] $flatten\u_cal.$add$rtl/calibration_unit.v:30$10_Y [56:20] } (38 bits, signed)
+  add { $flatten\u_cal.$add$rtl/calibration_unit.v:29$7_Y [63] $flatten\u_cal.$add$rtl/calibration_unit.v:29$7_Y [56:20] } (38 bits, signed)
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod$caefec25bca5e6ed69f290d43cf528f0b56a8f2e\$__div_mod_trunc for cells of type $__div_mod_trunc.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101100 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101011 for cells of type $fa.
+Using template $paramod$ed2a0424f59c17e2727a10b34d08cad64b7729ea\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000111010 for cells of type $fa.
+Using template $paramod$530d1eedd926989246d8c751d7b18c397e59f4c2\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101000 for cells of type $fa.
+Using template $paramod$445c63d4194be6438b67f4f941870a6ab959ba80\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100111 for cells of type $fa.
+Using template $paramod$9c7d13c1edbd4d27a85edb6208279a64037aa7b0\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Running "alumacc" on wrapper $extern:wrap:$neg:Y_WIDTH=44:A_WIDTH=44:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:Y_WIDTH=44:A_WIDTH=44:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:Y_WIDTH=44:A_WIDTH=44:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod\$__div_mod_u\WIDTH=32'00000000000000000000000000101100 for cells of type $__div_mod_u.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101000 for cells of type $lcu.
+Using template $paramod$17bd1effe0473bb3fde27cb1622cbc3a7b8ab76b\_90_alu for cells of type $alu.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=44:B_WIDTH=44:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=44:B_WIDTH=44:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=44:B_WIDTH=44:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=44:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=44:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=44:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=45:B_WIDTH=45:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=45:B_WIDTH=45:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=45:B_WIDTH=45:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=45:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=45:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=45:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=46:B_WIDTH=46:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=46:B_WIDTH=46:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=46:B_WIDTH=46:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=46:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=46:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=46:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=47:B_WIDTH=47:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=47:B_WIDTH=47:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=47:B_WIDTH=47:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=47:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=47:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=47:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=48:B_WIDTH=48:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=48:B_WIDTH=48:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=48:B_WIDTH=48:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=48:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=48:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=48:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=49:B_WIDTH=49:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=49:B_WIDTH=49:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=49:B_WIDTH=49:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=49:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=49:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=49:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=50:B_WIDTH=50:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=50:B_WIDTH=50:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=50:B_WIDTH=50:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=50:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=50:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=50:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=51:B_WIDTH=51:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=51:B_WIDTH=51:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=51:B_WIDTH=51:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=51:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=51:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=51:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=52:B_WIDTH=52:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=52:B_WIDTH=52:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=52:B_WIDTH=52:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=52:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=52:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=52:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=53:B_WIDTH=53:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=53:B_WIDTH=53:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=53:B_WIDTH=53:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=53:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=53:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=53:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=54:B_WIDTH=54:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=54:B_WIDTH=54:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=54:B_WIDTH=54:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=54:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=54:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=54:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=55:B_WIDTH=55:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=55:B_WIDTH=55:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=55:B_WIDTH=55:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=55:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=55:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=55:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=56:B_WIDTH=56:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=56:B_WIDTH=56:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=56:B_WIDTH=56:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=56:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=56:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=56:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=57:B_WIDTH=57:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=57:B_WIDTH=57:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=57:B_WIDTH=57:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=57:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=57:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=57:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=58:B_WIDTH=58:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=58:B_WIDTH=58:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=58:B_WIDTH=58:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=58:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=58:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=58:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=59:B_WIDTH=59:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=59:B_WIDTH=59:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=59:B_WIDTH=59:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=59:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=59:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=59:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=60:B_WIDTH=60:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=60:B_WIDTH=60:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=60:B_WIDTH=60:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=60:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=60:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=60:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=61:B_WIDTH=61:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=61:B_WIDTH=61:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=61:B_WIDTH=61:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=61:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=61:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=61:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=62:B_WIDTH=62:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=62:B_WIDTH=62:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=62:B_WIDTH=62:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=62:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=62:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=62:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=63:B_WIDTH=63:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=63:B_WIDTH=63:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=63:B_WIDTH=63:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=63:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=63:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=63:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=64:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=64:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=64:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=65:B_WIDTH=65:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=65:B_WIDTH=65:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=65:B_WIDTH=65:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=65:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=65:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=65:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=66:B_WIDTH=66:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=66:B_WIDTH=66:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=66:B_WIDTH=66:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=66:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=66:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=66:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=67:B_WIDTH=67:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=67:B_WIDTH=67:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=67:B_WIDTH=67:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=67:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=67:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=67:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=68:B_WIDTH=68:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=68:B_WIDTH=68:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=68:B_WIDTH=68:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=68:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=68:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=68:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=69:B_WIDTH=69:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=69:B_WIDTH=69:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=69:B_WIDTH=69:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=69:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=69:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=69:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=70:B_WIDTH=70:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=70:B_WIDTH=70:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=70:B_WIDTH=70:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=70:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=70:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=70:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=71:B_WIDTH=71:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=71:B_WIDTH=71:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=71:B_WIDTH=71:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=71:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=71:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=71:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=72:B_WIDTH=72:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=72:B_WIDTH=72:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=72:B_WIDTH=72:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=72:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=72:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=72:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=73:B_WIDTH=73:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=73:B_WIDTH=73:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=73:B_WIDTH=73:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=73:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=73:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=73:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=74:B_WIDTH=74:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=74:B_WIDTH=74:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=74:B_WIDTH=74:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=74:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=74:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=74:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=75:B_WIDTH=75:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=75:B_WIDTH=75:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=75:B_WIDTH=75:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=75:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=75:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=75:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=76:B_WIDTH=76:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=76:B_WIDTH=76:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=76:B_WIDTH=76:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=76:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=76:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=76:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=77:B_WIDTH=77:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=77:B_WIDTH=77:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=77:B_WIDTH=77:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=77:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=77:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=77:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=78:B_WIDTH=78:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=78:B_WIDTH=78:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=78:B_WIDTH=78:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=78:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=78:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=78:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=79:B_WIDTH=79:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=79:B_WIDTH=79:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=79:B_WIDTH=79:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=79:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=79:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=79:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=80:B_WIDTH=80:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=80:B_WIDTH=80:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=80:B_WIDTH=80:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=80:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=80:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=80:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=81:B_WIDTH=81:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=81:B_WIDTH=81:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=81:B_WIDTH=81:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=81:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=81:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=81:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=82:B_WIDTH=82:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=82:B_WIDTH=82:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=82:B_WIDTH=82:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=82:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=82:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=82:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=83:B_WIDTH=83:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=83:B_WIDTH=83:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=83:B_WIDTH=83:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=83:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=83:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=83:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=84:B_WIDTH=84:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=84:B_WIDTH=84:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=84:B_WIDTH=84:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=84:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=84:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=84:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=85:B_WIDTH=85:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=85:B_WIDTH=85:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=85:B_WIDTH=85:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=85:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=85:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=85:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=86:B_WIDTH=86:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=86:B_WIDTH=86:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=86:B_WIDTH=86:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=86:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=86:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=86:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=87:B_WIDTH=87:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=87:B_WIDTH=87:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=87:B_WIDTH=87:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=87:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=87:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:Y_WIDTH=1:B_WIDTH=87:A_WIDTH=44:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$1254f33d862deff1f1f464d9af3f6c0f7155c253\_90_alu for cells of type $alu.
+Using template $paramod$d4418779278218994dddaed9689c05559e81b96e\_90_alu for cells of type $alu.
+Using template $paramod$e6c82068d54e3652e4f225346d82abad2e7e672c\_90_alu for cells of type $alu.
+Using template $paramod$57b8186d876e1b91d171df76599d63c869935ccf\_90_alu for cells of type $alu.
+Using template $paramod$18dd336dcca158c3df5352732f0d0239930ccd88\_90_alu for cells of type $alu.
+Using template $paramod$d63a90ea76a183e068e25bd6af624e72acd1c0a7\_90_alu for cells of type $alu.
+Using template $paramod$22522e6fb8e9404ddda7f8fbf4f8fd0ca169106d\_90_alu for cells of type $alu.
+Using template $paramod$67e255bd8d97c385a8953362226280a367f4dd3a\_90_alu for cells of type $alu.
+Using template $paramod$69f421e8951708774ba424a61c29c5702dd03ae6\_90_alu for cells of type $alu.
+Using template $paramod$6d0e178ef3d0c346a5219a9895ec5c51793b574d\_90_alu for cells of type $alu.
+Using template $paramod$f8a8fb14c8c62540b4775ecffd8fae00d66835e3\_90_alu for cells of type $alu.
+Using template $paramod$6ee462ee3d1577e59f420063f46c88ff3ec1ea56\_90_alu for cells of type $alu.
+Using template $paramod$1a4d2da2e336471726e7e7bf3c194c655cdde469\_90_alu for cells of type $alu.
+Using template $paramod$8d072ef5e0aaef7fd13a3e9d8c3ba8b3e72e3a50\_90_alu for cells of type $alu.
+Using template $paramod$e91bcd32bc3d57cad0d1d723b7f82dc052afcd47\_90_alu for cells of type $alu.
+Using template $paramod$08b358ef83eccac4ac6687a735b73e8db9e16a45\_90_alu for cells of type $alu.
+Using template $paramod$831594b7931bc20cfd77f45c4b6027119ff4f778\_90_alu for cells of type $alu.
+Using template $paramod$f677d78cd4fa0a2f1a83b16487766175f41f00e3\_90_alu for cells of type $alu.
+Using template $paramod$0f469248eb943860dbb694f46d4e439c9e1930f0\_90_alu for cells of type $alu.
+Using template $paramod$af5df0b1770825e0345b8a43f8579f2137135239\_90_alu for cells of type $alu.
+Using template $paramod$990e95701518162dc61c6747e40f5763fff10851\_90_alu for cells of type $alu.
+Using template $paramod$6991d80129095ea470165325180c6eaa4f3e3af3\_90_alu for cells of type $alu.
+Using template $paramod$85a27659edadf1b184d606dd9167ae934ddd1929\_90_alu for cells of type $alu.
+Using template $paramod$aed80869b2c8f37f88dd18f89fc94f6be0fda8d1\_90_alu for cells of type $alu.
+Using template $paramod$04bcb311b75663665e4228decb6bd111d7530818\_90_alu for cells of type $alu.
+Using template $paramod$be0f5795f9f7f2386a79b22fc01963972ee716ad\_90_alu for cells of type $alu.
+Using template $paramod$298ab4edad437eb20f05ea438109f22df8d21cef\_90_alu for cells of type $alu.
+Using template $paramod$331d21c0710e654effe3a277342b61c67e77ab88\_90_alu for cells of type $alu.
+Using template $paramod$350b54b2e41a869d067fe931fdabc258b158a26a\_90_alu for cells of type $alu.
+Using template $paramod$09a5fdc0db3bdc0372191eb87ab8eadf7df35668\_90_alu for cells of type $alu.
+Using template $paramod$b16b3a131f337191f2e908a2d0b3686dc1097229\_90_alu for cells of type $alu.
+Using template $paramod$f2c232eebba7ffbcc8a75a2d4d3b90e611e58b40\_90_alu for cells of type $alu.
+Using template $paramod$165a3dbc033e2ea259e3d96c8d2f69d16e480854\_90_alu for cells of type $alu.
+Using template $paramod$f5fedb8b20c7b681e379bf9880740d584369d4a2\_90_alu for cells of type $alu.
+Using template $paramod$eda16aa4d847aa7b9f80c50d81ec031f849904a7\_90_alu for cells of type $alu.
+Using template $paramod$a44babc9e3cab514ede0f3d2f793bde1a43a00ca\_90_alu for cells of type $alu.
+Using template $paramod$317e706f76542c2157c2c55b81c4d8b620c3353b\_90_alu for cells of type $alu.
+Using template $paramod$519e7dff9fba1566d607865a9be26f561e5254d9\_90_alu for cells of type $alu.
+Using template $paramod$8749065246d5e2ccdbe576d439bca87a7b62bd7c\_90_alu for cells of type $alu.
+Using template $paramod$4683955c75ba3bcfc296ab5a1c93ae53c673f44d\_90_alu for cells of type $alu.
+Using template $paramod$1ad255a280bd09f0e9009da6d06ba574a7dc5dae\_90_alu for cells of type $alu.
+Using template $paramod$464bbd360a66c1bf13de78452fa0277f3060d39c\_90_alu for cells of type $alu.
+Using template $paramod$901994e96d5480d57abf51010865dc2d42471176\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001001111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001010111 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~43641 debug messages>
+
+14.22. Executing OPT pass (performing simple optimizations).
+
+14.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+<suppressed ~50861 debug messages>
+
+14.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+<suppressed ~64605 debug messages>
+Removed a total of 21535 cells.
+
+14.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 2919 unused cells and 26391 unused wires.
+<suppressed ~2920 debug messages>
+
+14.22.5. Finished fast OPT passes.
+
+14.23. Executing ABC pass (technology mapping using ABC).
+
+14.23.1. Extracting gate netlist of module `\sensor_top' to `<abc-temp-dir>/input.blif'..
+Extracted 30013 gates and 30290 wires to a netlist network with 275 inputs and 168 outputs.
+
+14.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:     2741
+ABC RESULTS:               NOT cells:     1578
+ABC RESULTS:                OR cells:     3140
+ABC RESULTS:              NAND cells:      645
+ABC RESULTS:               MUX cells:     1188
+ABC RESULTS:               AND cells:     1722
+ABC RESULTS:             ORNOT cells:     1095
+ABC RESULTS:               NOR cells:     2252
+ABC RESULTS:            ANDNOT cells:    10203
+ABC RESULTS:               XOR cells:     5542
+ABC RESULTS:        internal signals:    29847
+ABC RESULTS:           input signals:      275
+ABC RESULTS:          output signals:      168
+Removing temp directory.
+
+14.24. Executing OPT pass (performing simple optimizations).
+
+14.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sensor_top.
+<suppressed ~93 debug messages>
+
+14.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sensor_top'.
+<suppressed ~450 debug messages>
+Removed a total of 150 cells.
+
+14.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sensor_top..
+Removed 2 unused cells and 6325 unused wires.
+<suppressed ~7 debug messages>
+
+14.24.5. Finished fast OPT passes.
+
+14.25. Executing HIERARCHY pass (managing design hierarchy).
+
+14.25.1. Analyzing design hierarchy..
+Top module:  \sensor_top
+
+14.25.2. Analyzing design hierarchy..
+Top module:  \sensor_top
+Removed 0 unused modules.
+
+14.26. Printing statistics.
+
+=== sensor_top ===
+
+   Number of wires:              29955
+   Number of wire bits:          31868
+   Number of public wires:         104
+   Number of public wire bits:    1923
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              30242
+     $_ANDNOT_                   10125
+     $_AND_                       1721
+     $_DFFE_PN0P_                  235
+     $_DFFE_PP0N_                   48
+     $_DFF_PN0_                      5
+     $_MUX_                       1187
+     $_NAND_                       645
+     $_NOR_                       2225
+     $_NOT_                       1576
+     $_ORNOT_                     1091
+     $_OR_                        3118
+     $_XNOR_                      2735
+     $_XOR_                       5531
+
+14.27. Executing CHECK pass (checking for obvious problems).
+Checking module sensor_top...
+Found and reported 0 problems.
+
+15. Printing statistics.
+
+=== sensor_top ===
+
+   Number of wires:              29955
+   Number of wire bits:          31868
+   Number of public wires:         104
+   Number of public wire bits:    1923
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              30242
+     $_ANDNOT_                   10125
+     $_AND_                       1721
+     $_DFFE_PN0P_                  235
+     $_DFFE_PP0N_                   48
+     $_DFF_PN0_                      5
+     $_MUX_                       1187
+     $_NAND_                       645
+     $_NOR_                       2225
+     $_NOT_                       1576
+     $_ORNOT_                     1091
+     $_OR_                        3118
+     $_XNOR_                      2735
+     $_XOR_                       5531
+
+End of script. Logfile hash: ae36e20f05, CPU: user 15.52s system 0.16s, MEM: 507.18 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 28% 123x opt_expr (4 sec), 19% 1x techmap (3 sec), ...

@@ -1,0 +1,11 @@
+mkdir -p sim/unit
+tb_calibration_unit errors=0
+tb_coeff_regs errors=0
+tb_counter_capture errors=0
+tb_output_register errors=0
+tb_process_index errors=0
+tb_ratio_calculator errors=0
+tb_ro_counters errors=0
+tb_ro_enable errors=0
+tb_sensor_fsm errors=0
+tb_window_timer errors=0

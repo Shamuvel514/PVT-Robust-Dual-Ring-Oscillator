@@ -1,0 +1,9 @@
+cd calib && python3 rtl_cosim.py prepare
+stimulus points=68 NR_NOM_TB=193548 coeffs(Q16.16)=[-5156792, 35175661, 4576926, -7581108]
+mkdir -p sim
+cd tb && iverilog -g2005 -o ../sim/tb_sensor_top -s tb_sensor_top tb_sensor_top.v ../rtl/calibration_unit.v ../rtl/coeff_regs.v ../rtl/counter_capture.v ../rtl/output_register.v ../rtl/process_index.v ../rtl/ratio_calculator.v ../rtl/ro_counter_r.v ../rtl/ro_counter_s.v ../rtl/ro_enable.v ../rtl/sensor_fsm.v ../rtl/sensor_top.v ../rtl/window_timer.v && vvp -n ../sim/tb_sensor_top
+tb_sensor_top: 68 conversions written to sim/rtl_results.txt
+tb_sensor_top.v:78: $finish called at 2839090000000 (1fs)
+cd calib && python3 rtl_cosim.py check
+conversions=68 mismatches=0
+RTL error vs true T (C): max|e|=59.2031 MAE=24.1873 RMSE=29.4593
